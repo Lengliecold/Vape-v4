@@ -29,7 +29,7 @@ extends Mod {
     }
 
     public NoSlowdown() {
-        super("NoSlowdown", (int)MOD_ID, Category.HIDDEN, "Prevents slowing down when\nblocking or using items.");
+        super("NoSlowdown", (int)MOD_ID, Category.OTHER, "Prevents slowing down when\nblocking or using items.");
         this.limitItems.addDependentValues(this.whitelist);
         this.addValue(this.limitItems, this.whitelist);
     }
@@ -92,4 +92,3 @@ extends Mod {
     }
 
 }
-

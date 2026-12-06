@@ -52,25 +52,24 @@ implements INamed {
         WORLD = new Category("World", "world", -12170992);
         INVENTORY = new Category("Inventory", "inventory", -12170992);
         NETWORK = new Category("Network", "network", -14651232);
-        OTHER = new Category("Other", "other", -2419323);
+        OTHER = new Category("Blatant", "other", -2419323);
         MINIGAMES = new Category("Minigames", "minigames", "BedBreaker, BedPlates, MurdererFinder, PropHunt", -13421773);
-        // 第三方脚本模块的归属分类：模块由 .vapeclient\scripts 下的脚本在运在时注册，
-        // 和内置模块共用同一套开关 / 事件 / 配置逻辑。图标用拼图块，表示“可扩展”。
+        // 第三方脚本模块的归属分类：模块由 .vapeclient\scripts 下的脚本在运行时注册，
+        // 和内置模块共用同一套开关 / 事件 / 配置逻辑。图标用拼图块，表示"可扩展"。
         EXTENSION = new Category("Extension", "extension", "Third-party script modules", -11363066);
         FAVORITES = new Category("Favorites", "newfavorites", "", 0);
-        HIDDEN = new Category("Hidden", "favorites", -2419323);
+        // 原版没有单独的 Hidden 页：内部标记为隐藏的模块直接归到 Combat / Blatant，
+        // 这样既能在正常分类里看到，侧边栏也不会多出一页一眼假的 "Hidden"。
+        HIDDEN = COMBAT;
         values = new ArrayList<Category>();
         values.add(FAVORITES);
         values.add(COMBAT);
+        values.add(OTHER);
         values.add(RENDER);
         values.add(UTILITY);
         values.add(WORLD);
         values.add(INVENTORY);
         values.add(MINIGAMES);
-        values.add(OTHER);
-        values.add(EXTENSION);
-        // Hidden 分类也放进导航，被标记为隐藏的模块（AutoHeal / NoSlowdown）在里面能看见
-        values.add(HIDDEN);
         values.add(NONE);
     }
 
