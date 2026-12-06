@@ -36,6 +36,22 @@ jobs:
           [System.IO.File]::WriteAllText($p, $t, (New-Object System.Text.UTF8Encoding($false)))
           Write-Host 'Derp 已注册'
 
+      - name: 解锁全部隐藏模块
+        shell: pwsh
+        run: |
+          $n = 0
+          Get-ChildItem -Path 'src/main/java' -Recurse -Filter *.java | ForEach-Object {
+            $t = [System.IO.File]::ReadAllText($_.FullName)
+            $c = ([regex]::Matches($t, '(?m)^\s*this\.setDefaultVisibility\(false\);\s*$')).Count
+            if ($c -gt 0) {
+              $t = [regex]::Replace($t, '(?m)^\s*this\.setDefaultVisibility\(false\);\r?\n', '')
+              [System.IO.File]::WriteAllText($_.FullName, $t, (New-Object System.Text.UTF8Encoding($false)))
+              $n += $c
+            }
+          }
+          Write-Host "已解锁隐藏标记: $n"
+          if ($n -lt 1) { throw '未找到 setDefaultVisibility(false)' }
+
       - name: 校验 Gradle Wrapper
         uses: gradle/actions/wrapper-validation@v4
 
