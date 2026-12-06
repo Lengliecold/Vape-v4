@@ -1,4 +1,4 @@
-name: OpenVape 完整版
+name: OpenVape v4 完整版
 
 on:
   workflow_dispatch:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: 构建 OpenVape 完整版 exe
+    name: 构建 OpenVape v4 完整版 exe
     runs-on: windows-latest
     timeout-minutes: 60
 
@@ -87,13 +87,13 @@ jobs:
       - name: 上传产物
         uses: actions/upload-artifact@v4
         with:
-          name: OpenVape-complete
+          name: OpenVape-v4-complete
           path: build/injection/*
           if-no-files-found: error
 
       - name: 发布到 Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: openvape-${{ github.run_number }}
-          name: OpenVape 完整版 ${{ github.run_number }}
+          tag_name: openvape-v4-${{ github.run_number }}
+          name: OpenVape v4 完整版
           files: build/injection/*
